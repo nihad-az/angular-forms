@@ -1,0 +1,145 @@
+<form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label for="firstName">First Name</label>
+
+    <input id="firstName" type="text" formControlName="firstName" />
+
+    @if (
+      registrationForm.get('firstName')?.touched &&
+      registrationForm.get('firstName')?.hasError('required')
+    ) {
+      <small>First name is required.</small>
+    }
+
+    @if (
+      registrationForm.get('firstName')?.touched &&
+      registrationForm.get('firstName')?.hasError('minlength')
+    ) {
+      <small>Must be at least 3 characters.</small>
+    }
+
+    @if (
+      registrationForm.get('firstName')?.touched &&
+      registrationForm.get('firstName')?.hasError('maxlength')
+    ) {
+      <small>Maximum 20 characters.</small>
+    }
+  </div>
+
+  <br />
+
+  <div>
+    <label for="lastName">Last Name</label>
+
+    <input id="lastName" type="text" formControlName="lastName" />
+  </div>
+
+  <br />
+
+  <div>
+    <label for="email">Email</label>
+
+    <input id="email" type="email" formControlName="email" />
+
+    @if (
+      registrationForm.get('email')?.touched && registrationForm.get('email')?.hasError('required')
+    ) {
+      <small>Email is required.</small>
+    }
+
+    @if (
+      registrationForm.get('email')?.touched && registrationForm.get('email')?.hasError('email')
+    ) {
+      <small>Enter a valid email.</small>
+    }
+  </div>
+
+  <br />
+
+  <div>
+    <label for="age">Age</label>
+
+    <input id="age" type="number" formControlName="age" />
+  </div>
+
+  <br />
+
+  <div>
+    <label for="password">Password</label>
+
+    <input id="password" type="password" formControlName="password" />
+  </div>
+
+  <br />
+
+  <div>
+    <label for="confirmPassword">Confirm Password</label>
+
+    <input id="confirmPassword" type="password" formControlName="confirmPassword" />
+  </div>
+
+  <br />
+
+  <div>
+    <label for="country">Country</label>
+
+    <select formControlName="country">
+      <option value="">Select Country</option>
+
+      <option>Azerbaijan</option>
+      <option>Turkey</option>
+      <option>Germany</option>
+      <option>France</option>
+    </select>
+  </div>
+
+  <br />
+
+  <div>
+    <label>
+      <input type="radio" value="Male" formControlName="gender" />
+
+      Male
+    </label>
+
+    <label>
+      <input type="radio" value="Female" formControlName="gender" />
+
+      Female
+    </label>
+  </div>
+
+  <br />
+
+  <div>
+    <label for="bio">Bio</label>
+
+    <textarea id="bio" rows="5" formControlName="bio"></textarea>
+  </div>
+
+  <br />
+
+  <div>
+    <label>
+      <input type="checkbox" formControlName="terms" />
+
+      Accept Terms
+    </label>
+  </div>
+
+  <br />
+
+  <button type="submit" [disabled]="registrationForm.invalid">Register</button>
+
+  <button type="button" (click)="registrationForm.reset()">Reset</button>
+
+  <hr />
+
+  <h3>Form Value</h3>
+
+  <pre>{{ registrationForm.value | json }}</pre>
+
+  <h3>Form Status</h3>
+
+  <pre>{{ registrationForm.status }}</pre>
+</form>
